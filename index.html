@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheer Up Hajarah!!</title>
+    <style>
+        /* Color Palette & Reset */
+        :root {
+            --bg-cream: #FDFBF7;
+            --beige-main: #E6D5B8;
+            --beige-dark: #C5A880;
+            --beige-light: #F4EAD4;
+            --text-dark: #4A3E3D;
+            --accent-white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Card Container (Perspective for 3D Flip) */
+        .card-container {
+            width: 100%;
+            max-width: 340px;
+            height: 480px;
+            perspective: 1000px;
+        }
+
+        /* The Card Element */
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(197, 168, 128, 0.2);
+            border-radius: 20px;
+        }
+
+        /* Flip Action Class */
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Card Sides Base */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            border: 8px solid var(--accent-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        /* FRONT SIDE */
+        .card-front {
+            background-color: var(--beige-main);
+            color: var(--text-dark);
+        }
+
+        /* BACK SIDE */
+        .card-back {
+            background-color: var(--beige-light);
+            color: var(--text-dark);
+            transform: rotateY(180deg);
+            border-color: var(--beige-main);
+        }
+
+        /* GIF Styling */
+        .flower-gif {
+            width: 90px;
+            height: auto;
+            margin-top: 10px;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+            margin-top: 10px;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: auto 0;
+            font-style: italic;
+        }
+
+        /* Button Styling */
+        .btn {
+            background-color: var(--text-dark);
+            color: var(--accent-white);
+            border: none;
+            padding: 14px 36px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(74, 62, 61, 0.2);
+            transition: transform 0.2s, background-color 0.2s;
+            width: 80%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            background-color: var(--beige-dark);
+        }
+
+        .btn-back {
+            background-color: transparent;
+            border: 2px solid var(--text-dark);
+            color: var(--text-dark);
+            box-shadow: none;
+            padding: 10px 25px;
+            width: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card" id="card">
+            
+            <div class="card-face card-front">
+                <img src="data:image/png;base64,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" alt="Flower" class="flower-gif">
+                
+                <h1>Having a bad day, siren?</h1>
+                
+                <button class="btn" onclick="flipCard()">Click me</button>
+            </div>
+
+            <div class="card-face card-back">
+                <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDJneG42NjNsanRsdzBlbnVneWczYnFlYnp2bzE0dG9na3RpNnV4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/a39kqrdmasEaQ/giphy.gif" alt="Flower" class="flower-gif">
+                
+                <p class="message">
+                    "Hey, Hajarah! I know you went through a lot today. These things happen. I just want to let you know that you are not alone and that things will be better tomorrow. Also, enjoy the flowers."
+                </p>
+                
+                <button class="btn btn-back" onclick="flipCard()">Flip back</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function flipCard() {
+            const card = document.getElementById('card');
+            card.classList.toggle('is-flipped');
+        }
+    </script>
+</body>
+</html>
